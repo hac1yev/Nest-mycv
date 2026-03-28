@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -14,6 +14,8 @@ export class UsersService {
   }
 
   async findOne(id: number) {
+    if(!id) throw new UnauthorizedException('Session not found!');
+
     const user = await this.repo.findOne({ where: { id } });
 
     if(!user) throw new NotFoundException('User not found!');
